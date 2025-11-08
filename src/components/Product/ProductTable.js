@@ -196,7 +196,7 @@
 //   useEffect(() => {
 //     const fetchCategories = async () => {
 //       try {
-//         const response = await fetch(`https://backend.eaconsultancy.info/api/v1/category`);
+//         const response = await fetch(`http://localhost:5000/api/v1/category`);
 //         if (!response.ok) {
 //           throw new Error("Network response was not ok");
 //         }
@@ -216,7 +216,7 @@
 //     const fetchCategories = async () => {
 //       try {
 //         const response = await fetch(
-//           `https://backend.eaconsultancy.info/api/v1/subCategoryItem`
+//           `http://localhost:5000/api/v1/subCategoryItem`
 //         );
 //         if (!response.ok) {
 //           throw new Error("Network response was not ok");
@@ -295,7 +295,7 @@
 //                 <td className="p-3">{product.price}</td>
 //                 <td className="p-3">
 //                   <img
-//                     src={`https://backend.eaconsultancy.info${product.default_image}`}
+//                     src={`http://localhost:5000${product.default_image}`}
 //                     alt={product.title}
 //                     className="w-16 h-16 object-cover rounded"
 //                   />
@@ -305,7 +305,7 @@
 //                     {JSON.parse(product.gallery_images).map((img, i) => (
 //                       <img
 //                         key={i}
-//                         src={`https://backend.eaconsultancy.info${img}`}
+//                         src={`http://localhost:5000${img}`}
 //                         alt={`${product.title} gallery image ${i}`}
 //                         className="w-16 h-16 object-cover rounded"
 //                       />
@@ -677,6 +677,8 @@ const ProductTable = () => {
   const handleOpenModal = (product) => {
     setProductId(product.id);
 
+    console.log("productId", productId)
+    console.log("product", product)
     // Set form values from product data
     setValue("title", product.title);
     setValue("short_description", product.short_description);
@@ -693,7 +695,7 @@ const ProductTable = () => {
       product.gallery_images ? JSON.parse(product.gallery_images || "[]") : []
     );
 
-    document.getElementById("my_modal_4").showModal();
+    document.getElementById("my_modal_5").showModal();
   };
 
   // Handle image uploads
@@ -728,7 +730,7 @@ const ProductTable = () => {
       if (response.data?.success === true) {
         toast.success("✅ Product Updated Successfully!");
         refetch();
-        document.getElementById("my_modal_4").close();
+        document.getElementById("my_modal_5").close();
       } else {
         toast.error(response.error?.data?.message || "Update failed.");
       }
@@ -784,12 +786,12 @@ const ProductTable = () => {
 
   // Fetch categories & subcategories
   useEffect(() => {
-    fetch("https://backend.eaconsultancy.info/api/v1/category")
+    fetch("http://localhost:5000/api/v1/category")
       .then((res) => res.json())
       .then((res) => setCategories(res.data))
       .catch((err) => console.error("Error fetching categories:", err));
 
-    fetch("https://backend.eaconsultancy.info/api/v1/subCategoryItem")
+    fetch("http://localhost:5000/api/v1/subCategoryItem")
       .then((res) => res.json())
       .then((res) => setSubCategories(res.data))
       .catch((err) => console.error("Error fetching subCategories:", err));
@@ -860,7 +862,7 @@ const ProductTable = () => {
                 <td className="px-4 py-2 border-b">
                   {product.default_image && (
                     <img
-                      src={`https://backend.eaconsultancy.info${product.default_image}`}
+                      src={`http://localhost:5000${product.default_image}`}
                       alt={product.title}
                       className="h-12 w-12 object-cover rounded"
                     />
@@ -874,7 +876,7 @@ const ProductTable = () => {
                         (img, i) => (
                           <img
                             key={i}
-                            src={`https://backend.eaconsultancy.info${img}`}
+                            src={`http://localhost:5000${img}`}
                             alt="gallery"
                             className="h-12 w-12 object-cover rounded shrink-0"
                           />
@@ -936,7 +938,7 @@ const ProductTable = () => {
       </div>
 
       {/* Edit Modal */}
-      <dialog id="my_modal_4" className="modal">
+      <dialog id="my_modal_5" className="modal">
         <form
           className="space-y-4 w-full max-w-2xl"
           onSubmit={handleSubmit(handleEdit)}
@@ -947,7 +949,7 @@ const ProductTable = () => {
             <label className="block text-gray-700 text-left">Title</label>
             <Input
               type="text"
-              {...register("title", { required: "Title is required" })}
+              {...register("title")}
             />
             {errors.title && (
               <p className="text-red-500 text-sm">{errors.title.message}</p>
@@ -1061,7 +1063,7 @@ const ProductTable = () => {
             <Input type="file" accept="image/*" onChange={handleDefaultImage} />
             {defaultImage && !(defaultImage instanceof File) && (
               <img
-                src={`https://backend.eaconsultancy.info${defaultImage}`}
+                src={`http://localhost:5000${defaultImage}`}
                 alt="Current"
                 className="mt-2 w-32 h-32 object-cover rounded"
               />
@@ -1097,7 +1099,7 @@ const ProductTable = () => {
                 ) : (
                   <img
                     key={idx}
-                    src={`https://backend.eaconsultancy.info${img}`}
+                    src={`http://localhost:5000${img}`}
                     alt="Current"
                     className="w-20 h-20 object-cover rounded"
                   />
@@ -1110,7 +1112,7 @@ const ProductTable = () => {
             <button
               type="button"
               className="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300"
-              onClick={() => document.getElementById("my_modal_4").close()}
+              onClick={() => document.getElementById("my_modal_5").close()}
             >
               Close
             </button>

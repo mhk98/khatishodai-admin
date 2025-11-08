@@ -8,7 +8,7 @@ const getAuthToken = () => {
 export const ProductApi = createApi({
   reducerPath: "ProductApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: "https://backend.eaconsultancy.info/api/v1/",
+    baseUrl: "http://localhost:5000/api/v1/",
 
     // This will attach the token to every request that requires authorization
     prepareHeaders: (headers) => {
@@ -41,7 +41,7 @@ export const ProductApi = createApi({
     updateProduct: build.mutation({
       query: ({ id, data }) => ({
         url: `/product/${id}`,
-        method: "PATCH",
+        method: "PUT",
         body: data,
       }),
       invalidatesTags: ["product"],

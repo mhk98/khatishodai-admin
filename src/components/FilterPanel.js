@@ -26,7 +26,7 @@ const FilterPanel = () => {
         );
 
         const response = await axios.get(
-          "https://backend.eaconsultancy.info/api/v1/application/status",
+          "http://localhost:5000/api/v1/application/status",
           { params }
         );
 

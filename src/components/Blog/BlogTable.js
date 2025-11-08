@@ -213,14 +213,14 @@ const BlogTable = () => {
                 </td>
                 <td className="p-3">
                   <img
-                    src={`https://backend.eaconsultancy.info/${blog.image}`}
+                    src={`http://localhost:5000${blog.image}`}
                     alt={blog.title}
                     className="w-16 h-16 object-cover rounded"
                   />
                 </td>
                 <td className="p-3">
                   <img
-                    src={`https://backend.eaconsultancy.info/${blog.image1}`}
+                    src={`http://localhost:5000${blog.image1}`}
                     alt={blog.title}
                     className="w-16 h-16 object-cover rounded"
                   />

@@ -207,7 +207,7 @@ const BannerTable = () => {
                           imageFiles.map((file) => (
                             <img
                               key={file}
-                              src={`https://backend.eaconsultancy.info/media/${file}`}
+                              src={`http://localhost:5000/media/${file}`}
                               alt="Banner"
                               className="h-10 w-10 rounded object-cover flex-shrink-0"
                             />
@@ -308,7 +308,7 @@ const BannerTable = () => {
                       imgs.map((file) => (
                         <img
                           key={file}
-                          src={`https://backend.eaconsultancy.info/media/${file}`} // Change to your real image URL base
+                          src={`http://localhost:5000/media/${file}`} // Change to your real image URL base
                           alt="Existing banner"
                           className="h-16 w-16 object-cover rounded"
                         />

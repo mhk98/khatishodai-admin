@@ -50,7 +50,7 @@ export default function FeedbackTable() {
         text: item.text,
       });
       setSelectedId(item.id);
-      setPreviewImage(`https://backend.eaconsultancy.info/${item.image}`);
+      setPreviewImage(`http://localhost:5000${item.image}`);
     } else {
       reset();
       setSelectedId(null);
@@ -161,7 +161,7 @@ export default function FeedbackTable() {
                     <td className="p-3 whitespace-nowrap">{item.text}</td>
                     <td className="p-3 whitespace-nowrap">
                       <img
-                        src={`https://backend.eaconsultancy.info/${item.image}`}
+                        src={`http://localhost:5000${item.image}`}
                         alt={item.name}
                         className="w-12 h-12 object-cover rounded"
                       />

@@ -34,7 +34,7 @@ export default function Header() {
     const fetchUser = async () => {
       try {
         const response = await fetch(
-          `https://backend.eaconsultancy.info/api/v1/user/${id}`
+          `http://localhost:5000/api/v1/user/${id}`
         );
         if (!response.ok) {
           throw new Error("Network response was not ok");
@@ -120,7 +120,7 @@ export default function Header() {
               className="w-8 h-8 rounded-full object-cover"
               src={
                 user?.image && user?.image !== "null"
-                  ? `https://backend.eaconsultancy.info/${user?.image}`
+                  ? `http://localhost:5000${user?.image}`
                   : "https://i.pravatar.cc/300"
               }
               alt="User avatar"

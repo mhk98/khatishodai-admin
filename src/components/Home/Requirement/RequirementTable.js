@@ -149,7 +149,7 @@ export default function RequirementTable() {
                     <td className="p-3 whitespace-nowrap">
                       <img
                         className="w-10 h-10 object-cover"
-                        src={`https://backend.eaconsultancy.info/${item.image}`}
+                        src={`http://localhost:5000${item.image}`}
                         alt="Feature"
                       />
                     </td>

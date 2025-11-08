@@ -51,7 +51,7 @@ export default function ContactTable() {
         location: item.location,
       });
       setSelectedId(item.id);
-      setPreviewImage(`https://backend.eaconsultancy.info/${item.image}`);
+      setPreviewImage(`http://localhost:5000${item.image}`);
     } else {
       reset();
       setSelectedId(null);
@@ -153,7 +153,7 @@ export default function ContactTable() {
                     <td className="p-3 whitespace-nowrap">{item.location}</td>
                     <td className="p-3 whitespace-nowrap">
                       <img
-                        src={`https://backend.eaconsultancy.info/${item.image}`}
+                        src={`http://localhost:5000${item.image}`}
                         alt={item.branch}
                         className="w-12 h-12 object-cover rounded"
                       />

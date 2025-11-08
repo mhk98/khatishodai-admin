@@ -107,7 +107,7 @@ export default function SubCategoryHeadingTable() {
     const fetchCategories = async () => {
       try {
         const response = await fetch(
-          `https://backend.eaconsultancy.info/api/v1/category`
+          `http://localhost:5000/api/v1/category`
         );
         if (!response.ok) {
           throw new Error("Network response was not ok");
